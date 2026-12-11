@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us</title>
+
+  <link href="./styles/generel.css" rel="stylesheet">
+  <link href="./stylesShop/header.css" rel="stylesheet">
+  <link href="./stylesShop/header-media.css" rel="stylesheet">
+  <link href="./aboutStyles/aboutPage.css" rel="stylesheet">
+  <link href="./aboutStyles/aboutpageMedia.css" rel="stylesheet">
+  <link href="./stylesShop/shop-page.css" rel="stylesheet">
+  <link href="./stylesShop/shoppageMedia.css" rel="stylesheet">
+
+  <!-- MENU ICON -->
+  <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+  <!-- FONTS -->
+  <link href="https://api.fontshare.com/v2/css?f[]=kalam@300,400,700&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=red-hat-display@300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap" rel="stylesheet">
+  <link href="https://api.fontshare.com/v2/css?f[]=author@200,300,400,500,600,700,1&display=swap" rel="stylesheet">
+  
+  <!--General javascript-->
+  <script src="js/webpage.js" defer></script>
+  <!-- GSAP -->
+  <script src="https://unpkg.com/gsap@3/dist/gsap.min.js" defer></script>
+  <script src="https://unpkg.com/gsap@3/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://unpkg.com/split-type" defer></script>
+  <script src="https://unpkg.com/@studio-freight/lenis" defer></script>
+
+  <!-- GSAP -->
+  <script defer>
+    gsap.registerPlugin(ScrollTrigger)
+    const splitTypes = document.querySelectorAll('.reveal-type')
+    splitTypes.forEach((char) => {
+      const bg = char.dataset.bgColor
+      const fg = char.dataset.fgColor
+      const text = new SplitType(char, { types: 'words' })
+      gsap.fromTo(text.words, 
+        { color: bg },
+        { 
+          color: fg,
+          duration: 0.3,
+          stagger: 0.1,
+          scrollTrigger: {
+            trigger: char,
+            start: 'top 90%',
+            end: 'bottom 50%',
+            scrub: true,
+            markers: false,
+          }
+        }
+      )
+    })
+    // Lenis smooth scroll
+    const lenis = new Lenis()
+    lenis.on('scroll', (e) => {console.log(e)})
+    function raf(time) {
+      lenis.raf(time)
+      requestAnimationFrame(raf)
+    }
+    requestAnimationFrame(raf)
+  </script>
+</head>
+<body>
+  <div id="loader"></div>
+
+  <header>
+    <a href="./index.html"><div class="nav-button">HOME</div></a>
+    <a href="./2-shop.html"><div class="nav-button">SHOP</div></a>
+    <a href="./3-about.html"><div class="nav-button">ABOUT</div></a>
+    <a href="./4-contact.html"><div class="nav-button">CONTACT</div></a>
+  </header>
+
+  <input type="checkbox" id="check">
+  <label for="check" class="icons">
+    <i class='bx  bx-menu' id="menu-icon"></i> 
+    <i class='bx  bx-x' id="close-icon"></i> 
+  </label>
+
+  <div class="navbar">
+    <div class="nav-box">
+      <a href="./index.html"><div class="nav-a">HOME</div></a>
+      <a href="./2-shop.html"><div class="nav-a">SHOP</div></a>
+      <a href="./3-about.html"><div class="nav-a">ABOUT</div></a>
+      <a href="./4-contact.html"><div class="nav-a">CONTACT</div></a>
+    </div>
+
+    <!---->
+  </div>
+
+  <div class="top-box">
+    <div class="toptext-box">
+      <div class="BEAUC-text reveal">BEAUTY CLOSET<span class="copyyRight">&copy;</span><br> LET YOUR INNER<br>BEAUTY BLOOM<br>LIKE NEVER<br>BEFORE</div>
+
+      <div class="BEAUC-sub reveal">Dive into a world bursting with creativity and self-expression, where your unique beauty takes center stage.</div>
+    </div>
+
+    <div class="top-imgBox reveal"><img class="top-img"  src="./img/IMG_1088.webp"></div>
+  </div>
+
+  <div><p class="OURservice reveal">&#9679; OUR SERVICE</p></div>
+
+  <div class="second-imgBox reveal"><img class="second-img" src="./img/IMG_1081.webp"></div>
+
+  <section class="topWhite">
+    <p class="reveal-type" data-bg-color="#FAF7F1" data-fg-color="grey">
+      "Our team is all about creating personalized experiences that make each visit a memorable adventure, leaving you feeling confident and dazzling. 
+      Whether you’re aiming for a subtle touch-up or a bold transformation, our talented professionals are ready to guide you on this exciting journey. 
+      Discover the endless possibilities with Beauty Closet and let your inner beauty bloom like never before with our services and products!"
+    </p>
+  </section>
+
+  <section></section>
+
+  <div class="ceo-box">
+    <figure>
+      <img class="reveal" src="./img/IMG_1083.webp">
+      <figcaption class="reveal"><i class="ceo">CEO.</i> RAINEL</figcaption>
+    </figure>
+
+    <div class="ceo-quote reveal">Beauty closet founded by Rainel produces both products and services for avakins to enjoy! <i>"Beauty closet offers services including makeup, lashes, nails and brows and products such as lashes, nails and more! Here we want you to unleash the beauty you’ve always had. Unleash your natural charm with our expertly crafted offerings that promise a splash of fun! "</i></div>
+  </div>
+
+  <div class="line-box line-box-2 reveal">
+    <div class="straight-line"></div>
+    <div class="word-underline-box">
+      <div>BEAUTY CLOSET<span class="copyRight">&copy;</span></div>
+      <div style="font-size: 3rem;">&middot</div>
+    </div>
+  </div>
+
+  <footer class="reveal">
+    <div class="footerContactNav-box">
+      <div class="footerContact">
+        Rainel<br>
+        Avakin World<br>
+        Beauty Closet<br>
+        -<br>
+
+        <a style="text-decoration: none; color: black;display: flex;" href="https://www.instagram.com/avkbeautycloset?utm_source=ig_web_button_share_sheet&igsh=c2t3Nnp0N3g2cGd4" target="_blank">
+          <img src="./svg/instagram.svg"> 
+          <div style="margin-left: 1rem;">avkbeautycloset</div>
+        </a>
+      </div>
+
+      <div class="footer-navLink">
+        <a href="./index.html">HOME</a>
+        <a href="./2-shop.html">SHOP</a>
+        <a href="./3-about.html">ABOUT</a>
+        <a href="./4-contact.html">CONTACT</a>
+      </div>
+    </div>
+
+  </footer>
+
+
+</body>
+</html>

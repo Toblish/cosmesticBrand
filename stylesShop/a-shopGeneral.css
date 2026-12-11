@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Mona+Sans:ital,wght@0,200..900;1,200..900&display=swap');
+
+
+@import url('https://fonts.googleapis.com/css2?family=Oswald:wght@200..700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+html {
+  font-size: 62.5%;
+  overflow-x: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  font-family: "Mona Sans", sans-serif;
+  background:linear-gradient(90deg, #FFFFFF);
+  margin: 0 2rem;
+}
+
+body.no-scroll {
+  overflow: hidden;
+  height: 100vh;
+}
+
+a {
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/*fade in*/
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/*ALERT browser*/
+.ig-overlay {
+  display: none;                 /* hidden by default */
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  z-index: 9999;
+
+  /* setup flex centering, but only applied when visible */
+  justify-content: center;
+  align-items: center;
+}
+
+.ig-overlay.show {
+  display: flex; /* turn overlay on AND center .ig-popup */
+}
+
+/* popup */
+.ig-popup {
+  background: #fff;
+  color: #111;
+  padding: 1.2rem 1.4rem;
+  border-radius: 12px;
+  text-align: center;
+  width: 92%;
+  max-width: 360px;
+  font-size: 15px;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.35);
+  position: relative;
+}
+
+/* main button */
+.ig-btn {
+  margin-top: 1rem;
+  padding: 0.65rem 1rem;
+  background: #007aff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  width: 100%;
+  max-width: 220px;
+}
+
+/* close 'X' */
+.ig-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: transparent;
+  border: none;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/*ALERT-TWO*/
+.ig-instructions {
+  display: none;
+  margin-top: 1rem;
+  font-size: 14px;
+  text-align: left;
+  background: #f9f9f9;
+  padding: 0.8rem;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  line-height: 1.5;
+}
+.ig-instructions.show {
+  display: block;
+}

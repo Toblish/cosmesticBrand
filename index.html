@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Closet</title>
+
+    <link href="./styles/generel.css" rel="stylesheet">
+    <link href="./styles/header.css" rel="stylesheet">
+    <link href="./styles/page-one.css" rel="stylesheet">
+    <link href="./styles/infintescroll.css" rel="stylesheet">
+    <link href="./styles/infintescroll-media.css" rel="stylesheet">
+    <link href="./styles/page1-media.css" rel="stylesheet">
+    <link href="./styles/header-media.css" rel="stylesheet">
+    <link href="./styles/navbox.css" rel="stylesheet">
+    <link href="./styles/navbox-media.css" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://api.fontshare.com/v2/css?f[]=kalam@300,400,700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=red-hat-display@300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap" rel="stylesheet">
+
+    <!-- General -->
+    <script src="js/webpage.js" defer></script>
+
+  </head>
+  <body>
+    <div id="loader"></div>
+
+    <!--ALERT-->
+    <div id="ig-overlay" class="ig-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="ig-popup" role="document">
+        <button id="ig-close" class="ig-close" aria-label="Close">×</button>
+        <p>For the best experience,<br> open this page in Safari / Chrome.</p>
+        <button id="open-browser" class="ig-btn">Open in Browser</button>
+
+        <!-- Custom styled instructions -->
+        <div id="ig-instructions" class="ig-instructions">
+          📱 iOS: Tap the menu (•••) in the top-right → choose <b>Open in Safari</b> (or <b>Open in Browser</b>).<br><br>
+          📱 Android: Tap the menu (•••) → select <b>Open in Browser</b> or <b>Open in Chrome</b>.
+        </div>
+      </div>
+    </div>
+
+    <header>
+      <a href="./index.html"><div class="nav-button">HOME</div></a>
+      <a href="./2-shop.html"><div class="nav-button">SHOP</div></a>
+      <a href="./3-about.html"><div class="nav-button">ABOUT</div></a>
+      <a href="./4-contact.html"><div class="nav-button">CONTACT</div></a>
+    </header>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="icons">
+      <i class='bx  bx-menu' id="menu-icon"></i> 
+      <i class='bx  bx-x' id="close-icon"></i> 
+    </label>
+
+    <div class="navbar reveal">
+      <div class="nav-box">
+        <a href="./index.html"><div class="nav-a">HOME</div></a>
+        <a href="./2-shop.html"><div class="nav-a">SHOP</div></a>
+        <a href="./3-about.html"><div class="nav-a">ABOUT</div></a>
+        <a href="./4-contact.html"><div class="nav-a">CONTACT</div></a>
+      </div>
+    </div>
+
+    <div class="wrapper reveal" style="display: none;">
+      <div class="item item1">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item2">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item3">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item4">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item5">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item6">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item7">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item8">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+    </div>
+
+    <div class="top-background-img reveal">
+      <img src="./img/img_9401.webp" draggable="false">
+
+      <div class="top-header">
+        <div class="logo-box" style="display: none;"><img src="./logo/IMG_9230 (1)-min.PNG"></div>
+        <div class="year">Est&#183;2024</div>
+      </div>
+
+      <div class="img-buttom-left">YOUR BEAUTY <br>JUST WENT VIRAL</div>
+    </div>
+  
+    <div class="line-box reveal">
+      <div class="straight-line"></div>
+      <div class="word-underline-box">
+        <div>Trending Collections</div>
+        <div style="font-size: 3rem;">&middot</div>
+      </div>
+    </div>
+
+    <div class="carousel-wrapper reveal">
+      <button class="nav-btn nav-left" onclick="scrollCarousel(-1)">
+        &#10094;
+      </button>
+      <div class="carousel">
+
+        <div class="boxContent firstBox">
+          <div class="imgWrapper">
+            <img src="./img/img_0302-min.webp" alt="Image">
+          </div>
+          
+          <div class="boxContent-Captionbox">
+            <div><p class="caption">ETHEREAL MAKEUP</p></div>
+            <div class="captionUnderline"></div>
+          </div>
+        </div>
+
+        <div class="boxContent">
+          <div class="imgWrapper">
+            <img src="./img/img_0301-min.webp" alt="Image">
+          </div>
+          
+          <div class="boxContent-Captionbox">
+            <div><p class="caption">EUPHORIA BEAUTY</p></div>
+            <div class="captionUnderline"></div>
+          </div>
+        </div>
+
+        <div class="boxContent">
+          <div class="imgWrapper">
+            <img src="./img/img_0300-min.webp" alt="Image">
+          </div>
+
+          <div class="boxContent-Captionbox">
+            <div><p class="caption">ETHEREAL GARDEN</p></div>
+            <div class="captionUnderline"></div>
+          </div>
+        </div>
+
+        <div class="boxContent">
+          <div class="imgWrapper">
+            <img src="./img/img_0307.webp" alt="Image">
+          </div>
+  
+          <div class="boxContent-Captionbox">
+            <div><p class="caption">CUTIE COLLABS</p></div>
+            <div class="captionUnderline"></div>
+          </div>
+        </div>
+
+        <div class="boxContent lastBox">
+          <div class="imgWrapper">
+            <img src="./img/untitled862_20250510003936-min.webp" alt="Image">
+          </div>
+
+          <div class="boxContent-Captionbox">
+            <div><p class="caption">EVERYDAY GLOW</p></div>
+            <div class="captionUnderline"></div>
+          </div>
+        </div>
+      </div>
+      <button class="nav-btn nav-right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+
+    <div class="text-LS-Box reveal">
+      <div class="LS-box">
+        <img src="./img/lash sealer -min.webp" alt="lashes sealer image"/>
+      </div>
+
+      <div class="era-text">
+        <p id="text" class="cursor"></p>
+      </div>
+    </div>
+
+    <div class="secondBGimg-box reveal">
+      <img class="secondBGimg" src="./img/Nails Editorial1.webp" draggable="false">
+      <div class="CFav-box">
+        <div class="CFav-text">Glow Essentials</div>
+        <!--<div class="CFav-content">Explore our most sought-after beauty essentials and services celebrated for their results, adored for their impact</div>-->
+        <a  class="shop-now" href="./2-shop.html"><div>SHOP NOW</div></a>
+      </div>
+    </div>
+
+    <div class="nailstextShop-box reveal">
+      <div class="nailsText-box">
+        <div class="nailsText">NAILS</div>
+        <div class="nailsText-content">Explore our curated collection of the latest styles.</div>
+      </div>
+
+      <a href="./2-shop.html" class="nailsText-shopNow">
+        <button>
+          SHOP ALL NEW ARRIVALS
+        </button>
+      </a>
+    </div>
+
+    <div class="carousel-wrapper carousel-wrapperTwo reveal">
+      <button class="nav-btn nav-left" onclick="scrollCarousel(-1)">
+        &#10094;
+      </button>
+      <div class="carousel">
+
+        <div class="boxContent boxContentTwo firstBox">
+          <div class="imgWrapper imgWrapperTwo">
+            <img src="./img/img_9861-min.webp" alt="Image">
+          </div>
+          
+          <div class="boxContent-Captionbox">
+            <div class="nailSample-textOne">SO RETRO</div>
+            <div class="nailSample-textTwo">Pop Art for Your Fingertips</div>
+            <div class="nailSample-coins">C 59.99</div>
+          </div>
+        </div>
+
+        <div class="boxContent boxContentTwo">
+          <div class="imgWrapper imgWrapperTwo">
+            <img src="./img/img_9862-min.webp" alt="Image">
+          </div>
+          
+          <div class="boxContent-Captionbox">
+            <div class="nailSample-textOne">ATLANTIC SKY</div>
+            <div class="nailSample-textTwo">Soft Storm, Glossy Calm</div>
+            <div class="nailSample-coins">C 79.99</div>
+          </div>
+        </div>
+
+        <div class="boxContent boxContentTwo">
+          <div class="imgWrapper imgWrapperTwo">
+            <img src="./img/img_9863-min.webp" alt="Image">
+          </div>
+
+          <div class="boxContent-Captionbox">
+            <div class="nailSample-textOne">LOVE ME</div>
+            <div class="nailSample-textTwo">Pretty. Powerful. Polished</div>
+            <div class="nailSample-coins">C 55.99</div>
+          </div>
+        </div>
+
+        <div class="boxContent boxContentTwo">
+          <div class="imgWrapper imgWrapperTwo">
+            <img src="./img/img_9864-min.webp" alt="Image">
+          </div>
+  
+          <div class="boxContent-Captionbox">
+            <div class="nailSample-textOne">MELLOW YELLOW</div>
+            <div class="nailSample-textTwo">Glossed in Golden Hour</div>
+            <div class="nailSample-coins">C 62.99</div>
+          </div>
+        </div>
+
+        <div class="boxContent boxContentTwo">
+          <div class="imgWrapper imgWrapperTwo">
+            <img src="./img/img_9865-min.webp" alt="Image">
+          </div>
+
+          <div class="boxContent-Captionbox">
+            <div class="nailSample-textOne">PINKY PIE</div>
+            <div class="nailSample-textTwo">Candy Coated Confidence</div>
+            <div class="nailSample-coins">C 49.99</div>
+          </div>
+        </div>
+
+        <a href="./2-shop.html" class="boxContent lastBox see-more">
+          SEE MORE
+        </a>
+      </div>
+      <button class="nav-btn nav-right" onclick="scrollCarousel(1)">&#10095;</button>
+    </div>
+
+    <div class="secondBGimg-box thirdBGimg-box reveal">
+      <img class="secondBGimg thirdBGimg" src="./img/188A080F-2116-406B-96F7-C0FEE896CC70-min.webp">
+      <div class="CFav-box Lashestext-box">
+        <div class="CFav-text Lashes-text">Refined &amp; Reworn</div>
+        <div class="Lashes-content">Effortless beauty, consciously curated</div>
+        <a  class="shop-now" href="./2-shop.html"><div>SHOP NOW</div></a>
+      </div>
+    </div>
+
+    <div class="lashesFlex-box reveal">
+      <div class="lashesBox lashes1">
+        <div class="lashes" style="background: #cdb4db;">
+          <img src="./img/img_0349-min.webp">
+          <div>HEART EYES</div>
+        </div>
+        <div class="lashes" style="background: #ffc8dd;">
+          <img src="./img/img_0365-min.webp">
+          <div>ANIME LASHES</div>
+        </div>
+      </div>
+
+      <div class="lashesBox lashes2">
+        <div class="lashes" style="background: #ffafcc;">
+          <img src="./img/img_0387-min.webp">
+          <div>BADDIE</div>
+        </div>
+        <div class="lashes" style="background: #bde0fe;">
+          <img src="./img/img_0394-min.webp">
+          <div>FLUFFY</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-box line-box-2 reveal">
+      <div class="straight-line"></div>
+      <div class="word-underline-box">
+        <div>BEAUTY CLOSET<span class="copyRight">&copy;</span></div>
+        <div style="font-size: 3rem;">&middot</div>
+      </div>
+    </div>
+
+    <footer class="reveal">
+      <div class="footerContactNav-box">
+        <div class="footerContact">
+          Rainel<br>
+          Avakin World<br>
+          Beauty Closet<br>
+          -<br>
+
+          <a style="text-decoration: none; color: black;display: flex;" href="https://www.instagram.com/avkbeautycloset?utm_source=ig_web_button_share_sheet&igsh=c2t3Nnp0N3g2cGd4" target="_blank">
+           <img src="./svg/instagram.svg"> 
+           <div style="margin-left: 1rem;">avkbeautycloset</div>
+          </a>
+        </div>
+
+        <div class="footer-navLink">
+          <a href="./index.html">HOME</a>
+          <a href="./2-shop.html">SHOP</a>
+          <a href="./3-about.html">ABOUT</a>
+          <a href="./4-contact.html">CONTACT</a>
+        </div>
+      </div>
+
+    </footer>
+    
+  </body>
+</html>

@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Shop</title>
+
+    <link href="./styles/generel.css" rel="stylesheet">
+    <link href="./stylesShop/header.css" rel="stylesheet">
+    <link href="./stylesShop/header-media.css" rel="stylesheet">
+    <link href="./stylesShop/a-shopGeneral.css" rel="stylesheet">
+    <link href="./stylesShop/shop-page.css" rel="stylesheet">
+    <link href="./stylesShop/shoppageMedia.css" rel="stylesheet">
+    <link href="./stylesShop/infiniteS.css" rel="stylesheet">
+    <link href="./stylesShop/infiniteS-media.css" rel="stylesheet">
+    <link href="./stylesShop/product.css" rel="stylesheet">
+    <link href="./stylesShop/productMedia.css" rel="stylesheet">
+    <link href="./stylesShop/cart.css" rel="stylesheet">
+    <link href="./stylesShop/cartMedia.css" rel="stylesheet">
+
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link href="https://api.fontshare.com/v2/css?f[]=kalam@300,400,700&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=red-hat-display@300,301,400,401,500,501,600,601,700,701,800,801,900,901&display=swap" rel="stylesheet">
+    <link href="https://api.fontshare.com/v2/css?f[]=author@200,300,400,500,600,700,1&display=swap" rel="stylesheet">
+
+    <script src="js/webpage.js" defer></script>
+    
+    <!-- cart -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.7.1/jszip.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" defer></script>
+      
+  </head>
+  <body>
+    <div id="loader"></div>
+
+    <!--ALERT-->
+    <div id="ig-overlay" class="ig-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="ig-popup" role="document">
+        <button id="ig-close" class="ig-close" aria-label="Close">×</button>
+        <p>For the best experience,<br> open this page in Safari / Chrome.</p>
+        <button id="open-browser" class="ig-btn">Open in Browser</button>
+
+        <!-- Custom styled instructions -->
+        <div id="ig-instructions" class="ig-instructions">
+          📱 iOS: Tap the menu (•••) in the top-right → choose <b>Open in Safari</b> (or <b>Open in Browser</b>).<br><br>
+          📱 Android: Tap the menu (•••) → select <b>Open in Browser</b> or <b>Open in Chrome</b>.
+        </div>
+      </div>
+    </div>
+      
+    <header>
+      <a href="./index.html"><div class="nav-button">HOME</div></a>
+      <a href="./2-shop.html"><div class="nav-button">SHOP</div></a>
+      <a href="./3-about.html"><div class="nav-button">ABOUT</div></a>
+      <a href="./4-contact.html"><div class="nav-button">CONTACT</div></a>
+    </header>
+
+    <input type="checkbox" id="check">
+    <label for="check" class="icons">
+      <i class='bx  bx-menu' id="menu-icon"></i> 
+      <i class='bx  bx-x' id="close-icon"></i> 
+    </label>
+
+    <div class="navbar">
+      <div class="nav-box">
+        <a href="./index.html"><div class="nav-a">HOME</div></a>
+        <a href="./2-shop.html"><div class="nav-a">SHOP</div></a>
+        <a href="./3-about.html"><div class="nav-a">ABOUT</div></a>
+        <a href="./4-contact.html"><div class="nav-a">CONTACT</div></a>
+      </div>
+
+      <!---->
+    </div>
+
+    <div class="top-header" style="display: none;">
+      <div class="logo-box"><img src="./logo/IMG_9230 (1)-min.PNG"></div>
+      <div class="year" style="display: none;">Est&#183;2024</div>
+    </div>
+    
+    <!-- Cart icon -->
+    <div class="cart-box">
+      <img class="cart" src="./logo/icons8-paper-bag-64.png" alt="Cart">
+      <div class="cart-digits">0</div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+      <div class="cart-drawer-header">
+        <span class="cart-name">Your Cart</span>
+        <button id="closeCart">&times;</button>
+      </div>
+      <div class="cart-items"></div>
+      <div class="cart-footer">
+        <button id="checkoutBtn">Checkout & Download</button>
+      </div>
+    </div>
+
+    <div class="wrapper" style="border-radius: 0.8rem; margin-top: 1rem;">
+      <div class="item item1">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item2">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item3">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item4">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item5">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item6">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item7">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+
+      <div class="item item8">
+        <div class="ads-dot"></div>
+        <div class="ads-words">
+          GET 10% DISCOUNTS* WHEN YOU BUY 2+ NAILS SET
+        </div>
+      </div>
+    </div>
+
+    <div class="topPhoto-container reveal">
+      <img src="./img/Untitled689_20240414235238-min.webp">
+      <div class="topPhoto-text"><span class="bold">Bold.</span> Bright. You.</div>
+    </div>
+    
+    <div class="click-navBox reveal">
+      <a href="#Nails"><button>NAILS</button></a>
+      <a href="#Lashes"><button>LASHES</button></a>
+      <a href="#Set"><button>BOX & SET</button></a>
+      <a href="#New"><button>NEW</button></a>
+    </div>
+
+    <div class="shop-listTopic-box reveal">
+      <div class="Topic">Shop</div>
+      <div class="productNumber">21 Products</div>
+    </div>
+
+    <div class="grid-container">
+
+      <div class="grid-item grid-item37 reveal" id="New">
+        <div class="productBox">
+          <img class="product" src="./product-png/Sun Kissed Nails.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Sun Kissed</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item38 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/Sun Kissed Nails Pcakaged.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Sun Kissed <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item39 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/Unbothered Lashes.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Unbothered</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item40 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/Unbothered Lashes Packaged.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Unbothered <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item41 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/PR Box.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">PR Box</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item1 reveal" id="Nails">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0790.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Atlantic Sky</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item2 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0793.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">So Retro</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item3 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0791.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Mellow Yellow</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item4 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0792.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Pinky Pie</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item5 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0805.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Love Me</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item6 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0806.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Love Me <span>2 pcs</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item7 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0802.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Baby Zebra</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item8 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0809.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Baby Zebra <span>1 pc</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item9 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0804.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Optics</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item10 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0807.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Optics <span>1 pc</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item11 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0803.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Ballerina Bow</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item12 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0808.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Ballerina Bow <span>1 pc</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item13 reveal" id="Lashes">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0848.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Lash Sealer</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item14 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0850.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Lash Brush</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item15 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0840.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Heart Eyes</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item16 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0835.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Baddie</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item17 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0843.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Spiked</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item18 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0837.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Cat Lash</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item19 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0838.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Dyani Special</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item20 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0839.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Fluffy</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item21 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0834.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Anime Lashes</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item22 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0841.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">L appointment</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item23 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0842.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Layla</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item24 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0836.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Brat</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item25 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0844.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Spring</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item26 reveal" id="Set">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0863-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Girly Pop Box</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item27 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0859-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Optics <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item28 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0860-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Love Me <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item29 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0861-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Ballerina Bow <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item30 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0862-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Baby Zebra <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item31 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0864-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Nails Set Box</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item32 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0876-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Atlantic Sky <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item33 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0877-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Mellow Yellow <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item34 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0878-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">Pinky Pie <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item35 reveal">
+        <div class="productBox">
+          <img class="product" src="./product-png/IMG_0879-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">So Retro <span>Box</span></div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+
+      <div class="grid-item grid-item36 reveal">
+        <div class="productBox">
+          <img class="product" src="./img/IMG_1072-min.webp">
+          <!--<div class="productbadge">ATLANTIC</div>-->
+        </div>
+
+        <div class="product-tag">
+          <div class="productName">PR Note</div>
+          <button class="add-cart">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="line-box line-box-2">
+      <div class="straight-line"></div>
+      <div class="word-underline-box">
+        <div>BEAUTY CLOSET<span class="copyRight">&copy;</span></div>
+        <div style="font-size: 3rem;">&middot</div>
+      </div>
+    </div>
+
+    <footer class="reveal">
+      <div class="footerContactNav-box">
+        <div class="footerContact">
+          Rainel<br>
+          Avakin World<br>
+          Beauty Closet<br>
+          -<br>
+
+          <a style="text-decoration: none; color: black;display: flex;" href="https://www.instagram.com/avkbeautycloset?utm_source=ig_web_button_share_sheet&igsh=c2t3Nnp0N3g2cGd4" target="_blank">
+            <img src="./svg/instagram.svg"> 
+            <div style="margin-left: 1rem;">avkbeautycloset</div>
+          </a>
+        </div>
+
+        <div class="footer-navLink">
+          <a href="./index.html">HOME</a>
+          <a href="./2-shop.html">SHOP</a>
+          <a href="./3-about.html">ABOUT</a>
+          <a href="./4-contact.html">CONTACT</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
